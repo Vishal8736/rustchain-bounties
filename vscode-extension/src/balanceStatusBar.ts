@@ -41,7 +41,6 @@ export class BalanceStatusBar implements vscode.Disposable {
                 this.item.hide();
                 return;
             }
-
             const minerId = config.get<string>("minerId", "");
             if (!minerId) {
                 this.item.text = "$(wallet) RTC: set wallet";
@@ -49,13 +48,11 @@ export class BalanceStatusBar implements vscode.Disposable {
                 this.item.show();
                 return;
             }
-
             const balance = await fetchBalance(minerId);
             const formatted = balance.amount_rtc.toLocaleString(undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 6,
             });
-
             this.item.text = `$(wallet) ${formatted} RTC`;
             this.item.tooltip = `Miner: ${balance.miner_id}\nBalance: ${formatted} RTC\n\nClick to change wallet ID`;
             this.item.show();
@@ -89,7 +86,6 @@ export class BalanceStatusBar implements vscode.Disposable {
         if (!showBalance) {
             return;
         }
-
         let intervalSec = config.get<number>(
             "balanceRefreshInterval",
             DEFAULT_REFRESH_SECONDS,
@@ -97,7 +93,6 @@ export class BalanceStatusBar implements vscode.Disposable {
         if (intervalSec < MIN_REFRESH_SECONDS) {
             intervalSec = MIN_REFRESH_SECONDS;
         }
-
         this.timer = setInterval(() => {
             this.refresh();
         }, intervalSec * 1000);
